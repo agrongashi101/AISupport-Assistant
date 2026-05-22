@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Multi Assistant</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <div class="sidebar">
+
+            <h2>💬 Chats</h2>
+
+            <a href="/export" class="export-btn">
+                Export CSV
+            </a>
+
+            <div class="history-list">
+
+                {% for id,mode,q,a,created_at in history %}
+
+                <div class="history-item">
+                    <small>{{created_at}}</small>
+                    <p>{{q[:40]}}...</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <div class="container">
+
+            <h1>🤖 AI Multi Assistant</h1>
+
+            <form method="POST">
+
+                <select name="mode">
+
+                    <option value="support">
+                        Customer Support
+                    </option>
+
+                    <option value="coding">
+                        Coding Assistant
+                    </option>
+
+                </select>
+
+                <textarea name="question" placeholder="Ask anything..." required></textarea>
+
+                <button>
+                    Send
+                </button>
+
+            </form>
+
+
+            <div class="chat-box">
+
+                {% for id,mode,q,a,created_at in history %}
+
+                <div class="user">
+                    <b>You:</b>
+                    {{q}}
+                </div>
+
+
+                <div class="assistant">
+                    <b>AI:</b>
+
+                    <div class="markdown-body">
+                        {{a|safe}}
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <script>
+        hljs.highlightAll();
+    </script>
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
